@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerar Farm - Fresh from the Farm</title>
+    <meta name="description" content="Gerar Farm offers fresh, locally-grown produce and quality livestock. From strawberries and maize to goats and pigs, we bring the best of the farm to your table.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS Variables for Easy Customization --- */
+        :root {
+            --primary-color: #2c6e49;
+            --secondary-color: #208401;
+            --accent-color: #d62828;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --text-color: #343a40;
+            --decorative-color: #eaf2e9;
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Open Sans', sans-serif;
+        }
+
+        /* --- General Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #fff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+        }
+
+        h1 { font-size: 3rem; }
+        h2 { font-size: 2.5rem; text-align: center; margin-bottom: 2rem; position: relative; }
+        p { margin-bottom: 1rem; }
+
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+        
+        /* --- Unique Section Separator --- */
+        .separator {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            transform: rotate(180deg);
+        }
+        .separator svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 50px;
+        }
+        .separator .shape-fill {
+            fill: var(--light-color);
+        }
+        .separator-top .shape-fill {
+            fill: #FFFFFF;
+        }
+
+
+        /* --- Animation Classes --- */
+        .animate-on-scroll {
+            opacity: 0;
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .animate-on-scroll.is-animated {
+            opacity: 1;
+        }
+        .animate-on-scroll.fade-up {
+            transform: translateY(50px);
+        }
+        .animate-on-scroll.fade-up.is-animated {
+            transform: translateY(0);
+        }
+        .animate-on-scroll.fade-left {
+            transform: translateX(-50px);
+        }
+        .animate-on-scroll.fade-left.is-animated {
+            transform: translateX(0);
+        }
+        .animate-on-scroll.fade-right {
+            transform: translateX(50px);
+        }
+        .animate-on-scroll.fade-right.is-animated {
+            transform: translateX(0);
+        }
+        
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.3s; }
+        .stagger-3 { transition-delay: 0.5s; }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-text { animation: fadeInDown 1s ease-out 0.5s forwards; opacity: 0; }
+        .hero-subtext { animation: fadeInDown 1s ease-out 0.8s forwards; opacity: 0; }
+        .hero-button { animation: fadeInDown 1s ease-out 1.1s forwards; opacity: 0; }
+
+        /* --- Header & Navigation --- */
+        .main-header {
+            background: #fff;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .main-header .container { display: flex; justify-content: space-between; align-items: center; }
+        
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo i {
+            color: var(--secondary-color);
+            font-size: 1.5em;
+        }
+
+        .main-nav ul { display: flex; list-style: none; }
+        .main-nav a { color: var(--dark-color); text-decoration: none; padding: 0.5rem 1rem; font-weight: 600; transition: color 0.3s ease; }
+        .main-nav a:hover { color: var(--primary-color); }
+        .menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+
+        /* --- Hero Section --- */
+        #home {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('media (2).jpg') center / cover;
+            height: 100vh;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background-attachment: fixed;
+        }
+        #home h1 { color: #fff; font-size: 4rem; margin-bottom: 1rem; }
+        #home p { font-size: 1.5rem; margin-bottom: 2rem; }
+        .btn {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            transition: color 0.3s ease;
+        }
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-color);
+            border-radius: 50px;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+            z-index: -1;
+        }
+        .btn:hover::before {
+            transform: translateX(0);
+        }
+        .btn-accent { background: var(--accent-color); }
+        .btn-accent::before { background: #a61e1e; }
+
+        /* --- Products Section --- */
+        #products { background: var(--light-color); }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .product-card {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product-card:hover { transform: translateY(-10px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+        .product-card img { width: 100%; height: 200px; object-fit: cover; transition: transform 0.5s ease; }
+        .product-card:hover img { transform: scale(1.05); }
+        .product-card h3 { font-size: 1.5rem; margin: 1rem 0; }
+        .product-card p { padding: 0 1rem; }
+
+        /* --- About Section --- */
+        #about {
+            background-color: #fff;
+            padding: 120px 0;
+        }
+        #about .container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        #about .image-wrapper {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            width: 350px;
+        }
+        #about .image-wrapper img {
+            width: 100%;
+            border-radius: 5px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        #about .image-wrapper:hover img {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+        }
+        #about .image-wrapper::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 10px;
+            right: 10px;
+            height: 60px;
+            background: #fff;
+            border-radius: 0 0 5px 5px;
+            z-index: -1;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        #about .content {
+            flex: 1;
+            background-color: var(--decorative-color);
+            padding: 50px;
+            margin-left: auto;
+            max-width: 60%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        #about h2 {
+            text-align: left;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--primary-color);
+            display: inline-block;
+        }
+        #about p:first-of-type {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* =================== REVAMPED VISIT US SECTION STARTS HERE =================== */
+        
+        /* --- Visit Us Section (REVAMPED) --- */
+        #visit {
+            background-color: #fff; /* Clean white background */
+            padding-top: 120px; /* Extra padding for the wave */
+        }
+        #visit .content-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Two equal columns */
+            gap: 40px;
+            align-items: stretch; /* Make cards same height */
+        }
+        #visit .map-card, #visit .info-card {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden; /* Ensures map corners are rounded */
+            display: flex;
+            flex-direction: column;
+        }
+        #visit .map-card {
+            min-height: 400px; /* Ensure map has a good height */
+        }
+        #map-frame {
+            width: 100%;
+            height: 100%;
+            min-height: 400px; /* Fixed height for map */
+            border: 0;
+        }
+        #visit .info-card {
+            padding: 40px;
+            justify-content: center;
+        }
+        #visit h2 {
+            text-align: left;
+            border-bottom: 3px solid var(--secondary-color);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        #visit .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+        #visit .info-item i {
+            font-size: 1.2rem;
+            color: #fff;
+            background-color: var(--primary-color);
+            padding: 15px;
+            border-radius: 50%;
+            margin-right: 20px;
+            margin-top: 3px;
+            flex-shrink: 0; /* Prevents icon from shrinking */
+        }
+        #visit .info-item div p {
+            margin: 0;
+            line-height: 1.6;
+        }
+        #visit .info-item div p:first-child {
+            font-weight: 600;
+            color: var(--dark-color);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Contact Section --- */
+        #contact {
+            background: linear-gradient(110deg, var(--decorative-color) 60%, #fff 60%);
+            padding: 0;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+        }
+        #contact .container {
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+        #contact .contact-info {
+            flex: 1;
+            padding-right: 40px;
+        }
+        #contact .contact-form-wrapper {
+            flex: 1;
+            background: #fff;
+            padding: 40px;
+            border-radius: 15px 0 0 15px;
+            box-shadow: -10px 10px 30px rgba(0,0,0,0.1);
+        }
+        #contact h2 {
+            text-align: left;
+            margin-bottom: 1rem;
+        }
+        #contact h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--accent-color);
+            margin: 10px 0 2rem 0;
+        }
+        .form-group {
+            margin-bottom: 25px;
+            transform: translateY(30px);
+            opacity: 0;
+            transition: transform 0.6s ease, opacity 0.6s ease;
+        }
+        .form-group.is-animated {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--dark-color); }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(32, 132, 1, 0.2);
+            transform: translateY(-3px);
+        }
+        .form-group textarea { height: 120px; resize: vertical; }
+        #contact .btn { width: 100%; padding: 15px; font-size: 1.1rem; border: none; cursor: pointer; }
+
+        /* --- Footer --- */
+        .main-footer { background: var(--dark-color); color: #fff; text-align: center; padding: 2rem 0; }
+        .social-links a { color: #fff; font-size: 1.5rem; margin: 0 10px; transition: color 0.3s ease, transform 0.3s ease; }
+        .social-links a:hover { color: var(--secondary-color); transform: translateY(-3px); }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) {
+            #about .image-wrapper { position: relative; top: 0; transform: none; width: 80%; margin-bottom: 30px; }
+            #about .content { max-width: 100%; margin-left: 0; }
+            #about .container { flex-direction: column; }
+            #contact { background: var(--decorative-color); flex-direction: column; min-height: auto; padding: 80px 0; }
+            #contact .container { flex-direction: column; }
+            #contact .contact-form-wrapper { border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+            #contact .contact-info { padding-right: 0; margin-bottom: 40px; }
+        }
+        @media (max-width: 768px) {
+            .main-nav { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: #fff; flex-direction: column; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+            .main-nav.nav-active { display: flex; }
+            .menu-toggle { display: block; }
+            #home h1 { font-size: 2.5rem; }
+            #home p { font-size: 1.2rem; }
+            
+            /* --- Responsive Visit Us --- */
+            #visit .content-wrapper {
+                grid-template-columns: 1fr; /* Stack cards on mobile */
+                gap: 30px;
+            }
+            #visit .map-card {
+                min-height: 300px; /* Slightly smaller map on mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =================== HEADER =================== -->
+    <header class="main-header">
+        <div class="container">
+            <a href="#home" class="logo"><i class="fas fa-leaf"></i> Gerar Farm</a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#visit">Visit Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="menu-toggle" id="menu-toggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
+
+    <main>
+        <!-- =================== HERO SECTION =================== -->
+        <section id="home">
+            <h1 class="hero-text">From Our Fields to Your Family</h1>
+            <p class="hero-subtext">Fresh Produce & Quality Livestock, Naturally Grown</p>
+            <a href="#products" class="btn hero-button">Explore Our Harvest</a>
+        </section>
+
+        <!-- =================== PRODUCTS SECTION =================== -->
+        <section id="products">
+            <div class="container">
+                <h2 class="animate-on-scroll fade-up">Our Farm Products</h2>
+                <div class="products-grid">
+                    <div class="product-card animate-on-scroll fade-up">
+                        <img src="Media (2).jpg" alt="Fresh Produce">
+                        <h3>Fresh Produce</h3>
+                        <p>Taste the difference with our vibrant, seasonal produce. We grow juicy strawberries, crisp cabbage, sweet maize, and refreshing watermelons using sustainable practices.</p>
+                        <a href="#contact" class="btn">Order Produce</a>
+                    </div>
+                    <div class="product-card animate-on-scroll fade-up">
+                        <img src="Media.jpg" alt="Quality Livestock">
+                        <h3>Quality Livestock</h3>
+                        <p>Our goats and pigs are raised with care in a clean, natural environment. We are committed to ethical animal husbandry, providing you with healthy, high-quality meat.</p>
+                        <a href="#contact" class="btn btn-accent">Inquire about Livestock</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Separator -->
+            <div class="separator separator-top"><svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path></svg></div>
+        </section>
+
+        <!-- =================== ABOUT SECTION =================== -->
+        <section id="about">
+            <div class="container">
+                <div class="image-wrapper animate-on-scroll fade-left">
+                    <img src="Media (3).jpg" alt="About Gerar Farm" style="margin-left: 50px;">
+                </div>
+                <div class="content animate-on-scroll fade-right">
+                    <h2 class="stagger-1">Our Story</h2>
+                    <p class="stagger-2">Gerar Farm is our heritage and our home.</p>
+                    <p class="stagger-3">For generations, our family has worked this land, driven by a passion for agriculture and a deep respect for nature. We believe in providing our community with food that is not only fresh and delicious but also grown and raised responsibly. From the seeds we plant to the animals we nurture, everything at Gerar Farm is done with care and integrity. We invite you to taste the difference that passion makes.</p>
+                </div>
+            </div>
+            <!-- Separator -->
+            <div class="separator"><svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path></svg></div>
+        </section>
+
+        <!-- =================== VISIT US SECTION (REVAMPED) =================== -->
+        <section id="visit">
+            <div class="container">
+                <h2 class="animate-on-scroll fade-up">Come Visit Us</h2>
+                <div class="content-wrapper">
+                    <div class="map-card animate-on-scroll fade-left">
+                        <!-- NOTE: Removed width/height from iframe for responsiveness -->
+                        <iframe id="map-frame"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d61995.2236989174!2d32.84710292753253!3d-13.796860669355704!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1918ba897a939727%3A0xcffd49288daa5189!2sMchinji!5e0!3m2!1sen!2smw!4v1761772428941!5m2!1sen!2smw"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                    <div class="info-card animate-on-scroll fade-right">
+                        <h2>Find Us Here</h2>
+                        <div class="info-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <p>Opening Hours</p>
+                                <p>Monday - Friday: 8:00 AM - 6:00 PM</p>
+                                <p>Saturday: 9:00 AM - 4:00 PM</p>
+                                <p>Sunday: Closed</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <p>Our Location</p>
+                                <p>Mchinji, Boma</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================== CONTACT SECTION =================== -->
+        <section id="contact">
+            <div class="container">
+                <div class="contact-info animate-on-scroll fade-left">
+                    <h2>Get In Touch</h2>
+                    <p>Have a question or want to place an order? Fill out the form, and we'll get back to you as soon as possible!</p>
+                </div>
+                <div class="contact-form-wrapper">
+                    <form class="contact-form" action="#" method="POST">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =================== FOOTER =================== -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p>&copy; 2025 Gerar Farm. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- =================== JAVASCRIPT =================== -->
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const mainNav = document.querySelector('.main-nav');
+        menuToggle.addEventListener('click', () => { mainNav.classList.toggle('nav-active'); });
+        document.querySelectorAll('.main-nav a').forEach(link => {
+            link.addEventListener('click', () => { mainNav.classList.remove('nav-active'); });
+        });
+
+        const animatedElements = document.querySelectorAll('.animate-on-scroll');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-animated');
+                }
+            });
+        }, { threshold: 0.1 });
+        animatedElements.forEach(element => { observer.observe(element); });
+
+        const contactFormGroups = document.querySelectorAll('#contact .form-group');
+        const contactObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('is-animated');
+                    }, index * 150);
+                }
+            });
+        }, { threshold: 0.2 });
+        contactFormGroups.forEach(element => { contactObserver.observe(element); });
+
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.getElementById('home');
+            const speed = 0.5;
+            parallax.style.backgroundPositionY = -(scrolled * speed) + 'px';
+        });
+    </script>
+</body>
+</html>
